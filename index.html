@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF 나누기 | 페이지별·용량별 PDF 분할</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header><div><b><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#008773"/><path fill="white" d="M7 8h8v18H7zM19 8h5l4 4v14h-9z"/></svg>PDF 나누기</b><small><i data-icon="shield"></i>브라우저에서만 처리</small></div></header>
+<main>
+<h1>PDF 파일 나누기</h1>
+<p>원하는 방식으로 PDF를 나누고 한 번에 다운로드하세요.</p>
+<section id="upload">
+<div id="drop">
+<svg width="96" height="90" viewBox="0 0 96 90" aria-hidden="true">
+<path fill="#96e1d2" transform="rotate(-15 48 52)" d="M17 21q0-6 6-6h40v62H23q-6 0-6-6Z"/>
+<path fill="#48bfaa" transform="rotate(13 48 52)" d="M38 16h33q6 0 6 6v49q0 6-6 6H38Z"/>
+<path fill="white" stroke="#acdcd4" stroke-width="1.5" d="M24 14q0-6 6-6h26l15 15v49q0 6-6 6H30q-6 0-6-6Z"/>
+<path fill="#bcece3" d="M56 8v11q0 4 4 4h11"/>
+<path stroke="#d5e7e4" stroke-width="3" stroke-linecap="round" d="M34 57h26M34 64h18"/>
+<rect x="18" y="29" width="43" height="21" rx="5" fill="#ff655d"/><text x="26" y="44" fill="white" font-family="Arial" font-weight="bold" font-size="13">PDF</text>
+<path stroke="#1fbfa2" stroke-width="2" stroke-linecap="round" d="M81 6v8m-4-4h8M6 21v6m-3-3h6"/>
+</svg>
+<div><strong id="filename">PDF 파일을 여기에 놓으세요</strong><span id="info">PDF 파일 1개 · 200MB 권장 상한</span></div>
+<button id="pick"><i data-icon="upload"></i>파일 선택</button>
+<input hidden type="file" id="file" accept=".pdf,application/pdf">
+</div></section>
+<section id="settings">
+<h2>나누기 방식</h2>
+<div id="tabs" role="group" aria-label="나누기 방식">
+<button aria-pressed="true"><i data-icon="size"></i>용량 기준</button>
+<button aria-pressed="false"><i data-icon="range"></i>페이지 범위</button>
+<button aria-pressed="false"><i data-icon="stack"></i>N페이지씩</button></div>
+<label for="value">파일당 최대 용량</label>
+<div class="field"><input id="value" inputmode="decimal" value="28"><b id="unit">MB</b></div>
+<aside><i data-icon="info"></i><span id="hint">각 파일이 설정한 용량을 넘지 않도록 자동으로 나눕니다.</span></aside>
+<button id="preview" class="primary"><i data-icon="eye"></i>나누기 미리보기</button>
+</section>
+<div id="status" role="status"></div>
+<section id="output" hidden><h2 id="title"></h2><div id="list"></div><button class="primary" id="action"></button></section>
+<footer><i data-icon="lock"></i>파일은 서버에 업로드되지 않습니다.</footer>
+</main></body></html>

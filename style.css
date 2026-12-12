@@ -1,0 +1,49 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8fa;color:#192937;font:16px/1.5 "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.035em}
+header{background:white;border-bottom:1px solid #e2e8ed}
+header div,header b,small,footer,button,aside,.row,#drop{display:flex;align-items:center;gap:9px}
+header div{max-width:1100px;height:72px;margin:auto;justify-content:space-between;padding:0 24px}
+header b{font-size:20px;letter-spacing:-1px}
+small{font-weight:600;color:#087765;background:#edf9f5;border-radius:30px;padding:7px 13px;font-size:13px;gap:6px}
+i{display:inline-flex;flex-shrink:0}
+main{width:min(740px,92%);margin:48px auto;text-align:center}
+h1{font-size:36px;letter-spacing:-2px;margin:0}
+p{margin:8px 0 32px;color:#647485}
+section{background:white;border:1px solid #dfe6eb;border-radius:20px;padding:28px;margin-bottom:20px;text-align:left;box-shadow:0 4px 12px #183b5106,0 1px 2px #183b5105}
+#upload{padding:14px}
+#drop{background:#f3fcfa;border:2px dashed #80cec0;border-radius:14px;padding:32px 35px;gap:22px;cursor:pointer}
+#drop:hover,#drop.over{background:#e4f8f3;border-color:#008773}
+#drop div{flex:1;min-width:0;overflow-wrap:anywhere}
+strong{font-size:18px}
+#info{display:block;color:#687b87;font-size:14px;margin-top:5px}
+button,a{cursor:pointer;font:inherit;font-weight:650;letter-spacing:inherit;text-decoration:none;color:#007e6b}
+button{justify-content:center;border:1px solid #28a48f;background:white;border-radius:10px;padding:0 19px;height:46px;font-size:15px}
+button:hover,a:hover{filter:brightness(.95)}
+button:disabled{opacity:.6;cursor:wait}
+#pick,.primary{background:#008773;color:white;border:0}
+h2{font-size:19px;margin:0 0 16px}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+#tabs button{height:52px;color:#506070;border-color:#dce3e9;padding:0}
+#tabs [aria-pressed=true]{background:#eafaf6;color:#007f6c;border-color:#009b83;box-shadow:inset 0 0 0 .5px #009b83}
+label{display:block;font-size:15px;font-weight:bold;margin-bottom:9px}
+.field{position:relative}
+input{border:1px solid #cfd9e1;padding:0 56px 0 16px;border-radius:10px;width:100%;height:50px;font:inherit;color:inherit}
+input:focus{outline:2px solid #18aa94}
+#unit{position:absolute;right:16px;top:14px;color:#687784;font-size:14px}
+aside,footer{font-size:14px;color:#657686;gap:6px}
+aside{margin:10px 0 26px}
+.primary{height:54px;width:100%;font-size:17px}
+footer{justify-content:center;margin:24px 0}
+.row{justify-content:space-between;border-top:1px solid #eee;padding:12px 0;font-size:14px;overflow-wrap:anywhere}
+.row span{flex:1}
+#list{max-height:360px;overflow:auto;margin-bottom:14px}
+#status{color:#007866;margin-bottom:16px;overflow-wrap:anywhere}
+#status.error{color:#ba3434}
+@media(max-width:680px){
+header div{height:60px;padding:0 14px}header b{font-size:16px}small{font-size:11px;padding:6px}
+main{margin:26px auto}h1{font-size:27px}p{font-size:14px;margin:6px 0 22px}
+#drop{flex-direction:column;text-align:center;padding:16px;gap:10px}#drop>svg{height:64px}
+section{padding:18px;margin-bottom:14px}#upload{padding:9px}
+#tabs{gap:5px;margin-bottom:18px}#tabs button{font-size:13px;flex-direction:column;gap:3px;height:64px}
+aside,footer{font-size:12px}aside{margin-bottom:18px}strong{font-size:16px}
+}

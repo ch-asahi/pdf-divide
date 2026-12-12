@@ -1,0 +1,12 @@
+*.[pP][dD][fF]
+*.[zZ][iI][pP]
+*.pdf
+*.zip
+node_modules/
+.vercel/
+.env*
+/dist/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
