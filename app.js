@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id)
 const paths={
+calendar:'M3 5h18v16H3z M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5',
 shield:'M12 2l9 4v6q0 6-9 10-9-4-9-10V6z M8 12l3 3 5-6',
 lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 15v2',
 upload:'M12 16V3m-5 5 5-5 5 5 M4 15v5h16v-5',
@@ -14,6 +15,11 @@ document.querySelectorAll('i').forEach(el=>{
 })
 let mode=0,worker,file,busy=false,urls=[]
 const values=['28','','10'],input=$('value'),drop=$('drop')
+const study=mountStudy($('study'),request=>{
+ lock(true)
+ status('학습 파일 준비 중…')
+ worker.postMessage({study:request})
+})
 const format=n=>n<1000000?(n/1000).toFixed(1)+' KB':(n/1e6).toFixed(2)+' MB'
 function status(message='',error=false){
  $('status').textContent=message
@@ -21,7 +27,8 @@ function status(message='',error=false){
 }
 function lock(state){
  busy=state
- document.querySelectorAll('#settings button,#action,#value').forEach(el=>el.disabled=state)
+ study.lock(state)
+ document.querySelectorAll('#tabs button,#preview,#action,#value').forEach(el=>el.disabled=state)
 }
 function reset(){
  status()
@@ -36,6 +43,9 @@ Array.from($('tabs').children).forEach((btn,i)=>btn.onclick=()=>{
  $('tabs').children[mode].setAttribute('aria-pressed','false')
  mode=i
  btn.setAttribute('aria-pressed','true')
+ $('standard').hidden=i===3
+ $('study').hidden=i!==3
+ if(i===3)return study.refresh()
  document.querySelector('label').textContent=['파일당 최대 용량','페이지 범위','파일당 페이지 수'][i]
  input.inputMode=['decimal','text','numeric'][i]
  input.value=values[i]
@@ -61,7 +71,12 @@ function receive({data:d}){
  }
  if(d.pages){
    file=worker.source
+   study.setPages(d.pages)
    $('info').textContent=d.pages.toLocaleString()+'페이지 · '+format(file.size)
+ }else if(d.study){
+   const a=link(d.study,d.name)
+   a.click()
+   setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  }else if(d.rows){
    $('output').hidden=false
    $('title').textContent='미리보기 · '+d.rows.length+'개 파일'
@@ -91,6 +106,7 @@ function openFile(files){
  worker?.terminate()
  reset()
  file=null
+ study.setPages(0)
  lock(true)
  $('filename').textContent=files[0].name
  $('info').textContent='페이지 수 확인 중…'
@@ -98,7 +114,7 @@ function openFile(files){
  worker=new Worker('worker.js')
  worker.source=files[0]
  worker.onmessage=receive
- worker.onerror=()=>{lock(false);file=null;$('info').textContent='파일을 다시 선택하세요.';status('PDF 처리기를 실행하지 못했습니다.',true)}
+ worker.onerror=()=>{lock(false);file=null;study.setPages(0);$('info').textContent='파일을 다시 선택하세요.';status('PDF 처리기를 실행하지 못했습니다.',true)}
  worker.postMessage({file:files[0]})
 }
 drop.onclick=e=>{if(e.target!==$('file'))$('file').click()}

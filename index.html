@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PDF 나누기 | 페이지별·용량별 PDF 분할</title>
-<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="study-mode.css">
+<script defer src="study-mode.js"></script><script defer src="app.js"></script></head>
 <body>
 <header><div><b><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#008773"/><path fill="white" d="M7 8h8v18H7zM19 8h5l4 4v14h-9z"/></svg>PDF 나누기</b><small><i data-icon="shield"></i>브라우저에서만 처리</small></div></header>
 <main>
@@ -27,11 +28,15 @@
 <div id="tabs" role="group" aria-label="나누기 방식">
 <button aria-pressed="true"><i data-icon="size"></i>용량 기준</button>
 <button aria-pressed="false"><i data-icon="range"></i>페이지 범위</button>
-<button aria-pressed="false"><i data-icon="stack"></i>N페이지씩</button></div>
+<button aria-pressed="false"><i data-icon="stack"></i>N페이지씩</button>
+<button aria-pressed="false" aria-label="학습 일정 기준 분할"><i data-icon="calendar"></i>학습 일정</button></div>
+<div id="standard">
 <label for="value">파일당 최대 용량</label>
 <div class="field"><input id="value" inputmode="decimal" value="28"><b id="unit">MB</b></div>
 <aside><i data-icon="info"></i><span id="hint">각 파일이 설정한 용량을 넘지 않도록 자동으로 나눕니다.</span></aside>
 <button id="preview" class="primary"><i data-icon="eye"></i>나누기 미리보기</button>
+</div>
+<div id="study" hidden></div>
 </section>
 <div id="status" role="status"></div>
 <section id="output" hidden><h2 id="title"></h2><div id="list"></div><button class="primary" id="action"></button></section>

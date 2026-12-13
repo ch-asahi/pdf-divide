@@ -75,15 +75,20 @@ async function preview(mode,value,size){
   }
   postMessage({rows:parts.map(({name,blob})=>[name,blob.size])})
 }
-async function archive(){
+async function archive(entries=parts,studyName){
   const chunks=[]
   const zip=new fflate.Zip((err,data,last)=>{
     if(err)throw err
     chunks.push(data)
-    if(last)postMessage({zip:new Blob(chunks,{type:'application/zip'})})
+    if(last){
+      const blob=new Blob(chunks,{type:'application/zip'})
+      postMessage(studyName?{study:blob,name:studyName}:{zip:blob})
+    }
   })
-  for(const [i,{name,blob}] of parts.entries()){
-    postMessage({status:(i+1)+' / '+parts.length+'번째 파일 ZIP에 추가 중'})
+  for(const [i,item] of entries.entries()){
+    postMessage({status:(i+1)+' / '+entries.length+'번째 파일 ZIP에 추가 중'})
+    const {name}=item
+    const blob=item.blob || new Blob([await render(item.a,item.b)])
     const entry=new fflate.ZipPassThrough(name)
     zip.add(entry)
     for(let j=0;j<blob.size;j+=1048576)entry.push(new Uint8Array(await blob.slice(j,j+1048576).arrayBuffer()),j+1048576>=blob.size)
@@ -97,6 +102,16 @@ onmessage=async ({data:d})=>{
       pdf=await PDFDocument.load(await d.file.arrayBuffer(),{updateMetadata:false})
       if(!pdf.getPageCount())throw Error()
       postMessage({pages:pdf.getPageCount()})
+    }else if(d.study){
+      parts=[]
+      const {rows,plan}=d.study
+      if(plan){
+        const first={name:'학습계획표.txt',blob:new Blob(['\uFEFF',plan])}
+        await archive([first,...rows],base+'_학습분할.zip')
+      }else{
+        const {a,b,name}=rows[0]
+        postMessage({study:new Blob([await render(a,b)],{type:'application/pdf'}),name})
+      }
     }else if(d.zip)await archive()
     else if(d.finish)postMessage({parts})
     else await preview(d.mode,d.value,d.size)
